@@ -313,7 +313,25 @@ All settings live in `config.js`. Edit directly or use the setup wizard.
 
 ### Security
 
-Each platform has an allowlist for DMs and groups. Set to `['*']` to allow all, or list specific IDs.
+#### QR Endpoint Protection (Production)
+
+The `/qr` endpoint provides access to WhatsApp pairing. **Set `QR_AUTH_TOKEN` in production** to prevent unauthorized access:
+
+```bash
+# Generate a random token
+export QR_AUTH_TOKEN=$(openssl rand -hex 32)
+
+# Add to .env
+echo "QR_AUTH_TOKEN=${QR_AUTH_TOKEN}" >> .env
+```
+
+When set, the QR code URL becomes: `http://your-ip:4096/qr?token=YOUR_TOKEN`
+
+**⚠️ Without a token, anyone who can reach your server can pair their WhatsApp to your assistant.**
+
+#### DM Allowlists
+
+Each platform has an allowlist for DMs and groups. **Default is restrictive** - add your IDs explicitly.
 
 ```javascript
 whatsapp: {
@@ -323,7 +341,11 @@ whatsapp: {
 }
 ```
 
+For Telegram, get your user ID from [@userinfobot](https://t.me/userinfobot).
+
 Messages from unrecognized senders are silently dropped.
+
+**⚠️ Never use `['*']` for `allowedDMs` on public servers - anyone could send commands to your assistant.**
 
 ---
 
