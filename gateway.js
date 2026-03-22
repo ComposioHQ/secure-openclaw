@@ -344,9 +344,21 @@ class Gateway {
 
   startHttpServer() {
     const port = process.env.PORT || 4096
+    const qrAuthToken = process.env.QR_AUTH_TOKEN
 
     this.httpServer = http.createServer(async (req, res) => {
-      if (req.url === '/qr') {
+      if (req.url === '/qr' || req.url.startsWith('/qr?')) {
+        // Optional token authentication for QR endpoint
+        if (qrAuthToken) {
+          const url = new URL(req.url, `http://localhost:${port}`)
+          const providedToken = url.searchParams.get('token')
+          if (providedToken !== qrAuthToken) {
+            res.writeHead(401, { 'Content-Type': 'text/plain' })
+            res.end('Unauthorized: Invalid or missing QR_AUTH_TOKEN')
+            return
+          }
+        }
+
         const wa = this.adapters.get('whatsapp')
         if (!wa || !wa.latestQr) {
           res.writeHead(200, { 'Content-Type': 'text/html' })
@@ -376,7 +388,14 @@ class Gateway {
     })
 
     this.httpServer.listen(port, () => {
-      console.log(`[HTTP] Listening on port ${port} (QR code at /qr)`)
+      if (qrAuthToken) {
+        console.log(`[HTTP] Listening on port ${port}`)
+        console.log(`[HTTP] QR code at /qr?token=${qrAuthToken}`)
+        console.log(`[HTTP] ⚠️  Keep this URL private - it grants WhatsApp access`)
+      } else {
+        console.log(`[HTTP] Listening on port ${port} (QR code at /qr)`)
+        console.log(`[HTTP] ⚠️  QR endpoint is UNAUTHENTICATED. Set QR_AUTH_TOKEN in .env for production`)
+      }
     })
   }
 
