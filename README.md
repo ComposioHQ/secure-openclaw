@@ -59,9 +59,9 @@
 
 - Node.js 18+
 - macOS, Linux, or Windows
-- Anthropic API key (`ANTHROPIC_API_KEY`)
+- An API key for your selected AI provider
 - Composio API key (`COMPOSIO_API_KEY`)
-- **Claude Code** — required if using the Claude provider
+- **Claude Code** — required if using the Claude or MiniMax provider
 - **Opencode** — required if using the Opencode provider
 
 Platform-specific:
@@ -86,7 +86,7 @@ npm install
 
 You need at least one AI provider installed on the machine.
 
-**Claude Code** (for the Claude provider):
+**Claude Code** (for the Claude or MiniMax provider):
 
 ```bash
 npm install -g @anthropic-ai/claude-code
@@ -115,6 +115,14 @@ On remote/Docker deployments, authentication is handled by the `ANTHROPIC_API_KE
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
+```
+
+**MiniMax** — set your API key and choose the global or China endpoint region:
+
+```bash
+export MINIMAX_API_KEY=your-key
+export MINIMAX_REGION=global_en  # or cn_zh
+export MINIMAX_MODEL=MiniMax-M3 # or MiniMax-M2.7
 ```
 
 **Composio** — provides 500+ app integrations (Gmail, Slack, GitHub, etc.)
@@ -198,7 +206,7 @@ cp .env.example .env
 nano .env
 ```
 
-Fill in `ANTHROPIC_API_KEY`, `COMPOSIO_API_KEY`, and whichever platforms you want. Save with `Ctrl+O`, exit with `Ctrl+X`.
+Fill in the key for your selected AI provider, `COMPOSIO_API_KEY`, and whichever platforms you want. Save with `Ctrl+O`, exit with `Ctrl+X`.
 
 #### 4. Deploy
 
@@ -263,9 +271,16 @@ Any Linux VPS works (Hetzner, Vultr, AWS Lightsail). Same steps — SSH in, add 
 
 ## Providers
 
-Secure OpenClaw supports two AI providers:
+Secure OpenClaw supports three AI providers:
 
 **Claude Agent SDK** — Anthropic's SDK. Uses your `ANTHROPIC_API_KEY`. Requires Claude Code installed. Models: Opus 4.6, Sonnet 4.5, Haiku 4.5.
+
+**MiniMax** — uses the Anthropic-compatible Agent SDK transport. Requires Claude Code and `MINIMAX_API_KEY`. Models: MiniMax M3 and MiniMax M2.7.
+
+| Region | OpenAI-compatible base URL | Anthropic-compatible base URL |
+|--------|----------------------------|-------------------------------|
+| `global_en` | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic/v1` |
+| `cn_zh` | `https://api.minimaxi.com/v1` | `https://api.minimaxi.com/anthropic/v1` |
 
 **Opencode** — open-source alternative. Requires Opencode installed. Runs a local server or connects to an existing one. Models: GPT-5 Nano, Big Pickle, GLM-4.7, Grok Code, MiniMax M2.1.
 
@@ -273,7 +288,7 @@ Switch providers from the CLI menu (option 7) or in `config.js`:
 
 ```javascript
 agent: {
-  provider: 'claude',    // or 'opencode'
+  provider: 'claude',    // or 'minimax' / 'opencode'
 }
 ```
 
@@ -301,6 +316,11 @@ All settings live in `config.js`. Edit directly or use the setup wizard.
     maxTurns: 100,
     allowedTools: ['Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep'],
     provider: 'claude',
+    minimax: {
+      apiKey: process.env.MINIMAX_API_KEY || '',
+      region: process.env.MINIMAX_REGION || 'global_en',
+      model: process.env.MINIMAX_MODEL || 'MiniMax-M3'
+    },
     opencode: {
       model: 'opencode/gpt-5-nano',
       hostname: '127.0.0.1',
@@ -478,6 +498,8 @@ node cli.js help         # help
 ## Troubleshooting
 
 **"ANTHROPIC_API_KEY not set"** — export the key in your shell or `.env` file.
+
+**"MINIMAX_API_KEY is required"** — export the key in your shell or `.env` file when using the MiniMax provider.
 
 **"claude: command not found"** — Claude Code is not installed. Run `curl -fsSL https://claude.ai/install.sh | bash`.
 
