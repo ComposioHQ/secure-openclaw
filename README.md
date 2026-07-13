@@ -279,12 +279,12 @@ Secure OpenClaw supports three AI providers:
 
 | Region | OpenAI-compatible base URL | Anthropic-compatible base URL |
 |--------|----------------------------|-------------------------------|
-| `global_en` | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic/v1` |
-| `cn_zh` | `https://api.minimaxi.com/v1` | `https://api.minimaxi.com/anthropic/v1` |
+| `global_en` | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic` |
+| `cn_zh` | `https://api.minimaxi.com/v1` | `https://api.minimaxi.com/anthropic` |
 
 **Opencode** — open-source alternative. Requires Opencode installed. Runs a local server or connects to an existing one. Models: GPT-5 Nano, Big Pickle, GLM-4.7, Grok Code, MiniMax M2.1.
 
-Switch providers from the CLI menu (option 7) or in `config.js`:
+Switch providers from the CLI menu (option 6) or in `config.js`:
 
 ```javascript
 agent: {

@@ -319,6 +319,7 @@ async function terminalChat() {
       allowedTools: config.agent?.allowedTools || ['Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep'],
       maxTurns: config.agent?.maxTurns || 50,
       provider: selectedProvider,
+      minimax: config.agent?.minimax || {},
       opencode: config.agent?.opencode || {}
     })
 

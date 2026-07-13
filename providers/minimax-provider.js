@@ -3,11 +3,11 @@ import { ClaudeProvider } from './claude-provider.js';
 export const MINIMAX_ENDPOINTS = Object.freeze({
   global_en: Object.freeze({
     openaiBaseUrl: 'https://api.minimax.io/v1',
-    anthropicBaseUrl: 'https://api.minimax.io/anthropic/v1'
+    anthropicBaseUrl: 'https://api.minimax.io/anthropic'
   }),
   cn_zh: Object.freeze({
     openaiBaseUrl: 'https://api.minimaxi.com/v1',
-    anthropicBaseUrl: 'https://api.minimaxi.com/anthropic/v1'
+    anthropicBaseUrl: 'https://api.minimaxi.com/anthropic'
   })
 });
 

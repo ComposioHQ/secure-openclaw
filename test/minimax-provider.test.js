@@ -22,11 +22,11 @@ test('keeps OpenAI and Anthropic endpoints for both regions', () => {
   assert.deepEqual(MINIMAX_ENDPOINTS, {
     global_en: {
       openaiBaseUrl: 'https://api.minimax.io/v1',
-      anthropicBaseUrl: 'https://api.minimax.io/anthropic/v1'
+      anthropicBaseUrl: 'https://api.minimax.io/anthropic'
     },
     cn_zh: {
       openaiBaseUrl: 'https://api.minimaxi.com/v1',
-      anthropicBaseUrl: 'https://api.minimaxi.com/anthropic/v1'
+      anthropicBaseUrl: 'https://api.minimaxi.com/anthropic'
     }
   });
 
