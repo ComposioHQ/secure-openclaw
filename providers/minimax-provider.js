@@ -12,8 +12,8 @@ export const MINIMAX_ENDPOINTS = Object.freeze({
 });
 
 export const MINIMAX_MODELS = Object.freeze([
-  Object.freeze({ id: 'MiniMax-M3', label: 'MiniMax M3' }),
-  Object.freeze({ id: 'MiniMax-M2.7', label: 'MiniMax M2.7' })
+  Object.freeze({ id: 'MiniMax-M3.1-Flash', label: 'MiniMax M3.1 Flash' }),
+  Object.freeze({ id: 'MiniMax-M3', label: 'MiniMax M3' })
 ]);
 
 /**

@@ -43,7 +43,7 @@ export default {
     minimax: {
       apiKey: process.env.MINIMAX_API_KEY || '',
       region: process.env.MINIMAX_REGION || 'global_en',
-      model: process.env.MINIMAX_MODEL || 'MiniMax-M3'
+      model: process.env.MINIMAX_MODEL || 'MiniMax-M3.1-Flash'
     },
     opencode: {
       model: 'opencode/gpt-5-nano',

@@ -12,10 +12,10 @@ test('registers MiniMax with both supported models', () => {
 
   assert.ok(getAvailableProviders().includes('minimax'));
   assert.deepEqual(provider.getAvailableModels().map(model => model.id), [
-    'MiniMax-M3',
-    'MiniMax-M2.7'
+    'MiniMax-M3.1-Flash',
+    'MiniMax-M3'
   ]);
-  assert.equal(provider.getModel(), 'MiniMax-M3');
+  assert.equal(provider.getModel(), 'MiniMax-M3.1-Flash');
 });
 
 test('keeps OpenAI and Anthropic endpoints for both regions', () => {
@@ -32,6 +32,19 @@ test('keeps OpenAI and Anthropic endpoints for both regions', () => {
 
   const provider = new MiniMaxProvider({ apiKey: 'test-key', region: 'cn_zh' });
   assert.equal(provider.sdkEnv.ANTHROPIC_BASE_URL, MINIMAX_ENDPOINTS.cn_zh.anthropicBaseUrl);
+});
+
+test('preserves configured and legacy models while updating SDK defaults', () => {
+  for (const model of ['MiniMax-M3', 'MiniMax-M2.7', 'custom-model']) {
+    const provider = new MiniMaxProvider({ apiKey: 'test-key', model });
+    assert.equal(provider.getModel(), model);
+    assert.equal(provider.sdkEnv.ANTHROPIC_MODEL, model);
+    provider.setModel('MiniMax-M3.1-Flash');
+    assert.equal(provider.getModel(), 'MiniMax-M3.1-Flash');
+    assert.equal(provider.sdkEnv.ANTHROPIC_DEFAULT_OPUS_MODEL, 'MiniMax-M3.1-Flash');
+    assert.equal(provider.sdkEnv.ANTHROPIC_DEFAULT_SONNET_MODEL, 'MiniMax-M3.1-Flash');
+    assert.equal(provider.sdkEnv.ANTHROPIC_DEFAULT_HAIKU_MODEL, 'MiniMax-M3');
+  }
 });
 
 test('rejects unknown regions', () => {

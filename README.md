@@ -122,7 +122,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 ```bash
 export MINIMAX_API_KEY=your-key
 export MINIMAX_REGION=global_en  # or cn_zh
-export MINIMAX_MODEL=MiniMax-M3 # or MiniMax-M2.7
+export MINIMAX_MODEL=MiniMax-M3.1-Flash # or MiniMax-M3
 ```
 
 **Composio** — provides 500+ app integrations (Gmail, Slack, GitHub, etc.)
@@ -275,7 +275,7 @@ Secure OpenClaw supports three AI providers:
 
 **Claude Agent SDK** — Anthropic's SDK. Uses your `ANTHROPIC_API_KEY`. Requires Claude Code installed. Models: Opus 4.6, Sonnet 4.5, Haiku 4.5.
 
-**MiniMax** — uses the Anthropic-compatible Agent SDK transport. Requires Claude Code and `MINIMAX_API_KEY`. Models: MiniMax M3 and MiniMax M2.7.
+**MiniMax** — uses the Anthropic-compatible Agent SDK transport. Requires Claude Code and `MINIMAX_API_KEY`. Models: MiniMax M3.1 Flash (default) and MiniMax M3. Custom `MINIMAX_MODEL` values remain supported. Flash always uses adaptive thinking; do not configure disabled thinking or effort `none`.
 
 | Region | OpenAI-compatible base URL | Anthropic-compatible base URL |
 |--------|----------------------------|-------------------------------|
@@ -319,7 +319,7 @@ All settings live in `config.js`. Edit directly or use the setup wizard.
     minimax: {
       apiKey: process.env.MINIMAX_API_KEY || '',
       region: process.env.MINIMAX_REGION || 'global_en',
-      model: process.env.MINIMAX_MODEL || 'MiniMax-M3'
+      model: process.env.MINIMAX_MODEL || 'MiniMax-M3.1-Flash'
     },
     opencode: {
       model: 'opencode/gpt-5-nano',
