@@ -282,7 +282,7 @@ Secure OpenClaw supports three AI providers:
 | `global_en` | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic` |
 | `cn_zh` | `https://api.minimaxi.com/v1` | `https://api.minimaxi.com/anthropic` |
 
-**Opencode** — open-source alternative. Requires Opencode installed. Runs a local server or connects to an existing one. Models: GPT-5 Nano, Big Pickle, GLM-4.7, Grok Code, MiniMax M2.1.
+**Opencode** — open-source alternative. Requires Opencode installed. Runs a local server or connects to an existing one. Models: GPT-5 Nano, Big Pickle, GLM-4.7, Grok Code, MiniMax M3.1 Flash, MiniMax M3.
 
 Switch providers from the CLI menu (option 6) or in `config.js`:
 
