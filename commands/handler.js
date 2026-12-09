@@ -359,7 +359,7 @@ export default class CommandHandler {
       '`/queue` - Show queue status',
       '`/model` - Switch AI model',
       '`/model 2` - Switch to model by number',
-      '`/provider` - Switch provider (claude/opencode)',
+      '`/provider` - Switch provider (claude/minimax/opencode)',
       '`/stop` - Stop current operation',
       '`/help` - Show this help'
     ]

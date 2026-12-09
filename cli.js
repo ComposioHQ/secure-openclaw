@@ -138,7 +138,8 @@ async function changeProvider() {
 
   const providerLines = [
     [colors.red, '  1) Claude Agent SDK'],
-    [colors.green, '  2) Opencode'],
+    [colors.cyan, '  2) MiniMax'],
+    [colors.green, '  3) Opencode'],
     [colors.dim, ''],
   ]
   for (const [color, text] of providerLines) {
@@ -146,13 +147,16 @@ async function changeProvider() {
     await sleep(40)
   }
 
-  const choice = await prompt('Enter choice (1-2): ')
+  const choice = await prompt('Enter choice (1-3): ')
   let newProvider
   switch (choice.trim()) {
     case '1':
       newProvider = 'claude'
       break
     case '2':
+      newProvider = 'minimax'
+      break
+    case '3':
       newProvider = 'opencode'
       break
     default:
@@ -315,6 +319,7 @@ async function terminalChat() {
       allowedTools: config.agent?.allowedTools || ['Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep'],
       maxTurns: config.agent?.maxTurns || 50,
       provider: selectedProvider,
+      minimax: config.agent?.minimax || {},
       opencode: config.agent?.opencode || {}
     })
 

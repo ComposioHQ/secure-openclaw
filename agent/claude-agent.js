@@ -188,6 +188,8 @@ export default class ClaudeAgent extends EventEmitter {
     }
     if (this.providerName === 'opencode') {
       Object.assign(providerConfig, config.opencode || {})
+    } else if (this.providerName === 'minimax') {
+      Object.assign(providerConfig, config.minimax || {})
     }
     this.provider = getProvider(this.providerName, providerConfig)
 

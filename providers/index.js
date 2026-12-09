@@ -1,9 +1,11 @@
 import { ClaudeProvider } from './claude-provider.js';
+import { MiniMaxProvider } from './minimax-provider.js';
 import { OpencodeProvider } from './opencode-provider.js';
 
 // Provider registry
 const providers = {
   claude: ClaudeProvider,
+  minimax: MiniMaxProvider,
   opencode: OpencodeProvider
 };
 
@@ -14,7 +16,7 @@ const providerInstances = new Map();
  * Get a provider instance by name
  * Instances are cached and reused
  *
- * @param {string} providerName - 'claude' or 'opencode'
+ * @param {string} providerName - 'claude', 'minimax', or 'opencode'
  * @param {Object} [config] - Provider configuration
  * @returns {BaseProvider} Provider instance
  */
@@ -60,5 +62,6 @@ export async function clearProviderCache() {
 }
 
 export { ClaudeProvider } from './claude-provider.js';
+export { MiniMaxProvider } from './minimax-provider.js';
 export { OpencodeProvider } from './opencode-provider.js';
 export { BaseProvider } from './base-provider.js';

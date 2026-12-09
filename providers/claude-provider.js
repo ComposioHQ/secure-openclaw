@@ -13,6 +13,7 @@ export class ClaudeProvider extends BaseProvider {
     ];
     this.defaultMaxTurns = config.maxTurns || 50;
     this.permissionMode = config.permissionMode || 'default';
+    this.sdkEnv = config.sdkEnv;
     this.abortControllers = new Map();
   }
 
@@ -71,6 +72,10 @@ export class ClaudeProvider extends BaseProvider {
       permissionMode,
       includePartialMessages: true
     };
+
+    if (this.sdkEnv) {
+      queryOptions.env = this.sdkEnv;
+    }
 
     if (canUseTool) {
       queryOptions.canUseTool = canUseTool;

@@ -11,7 +11,8 @@
     "start": "node cli.js start",
     "chat": "node cli.js chat",
     "setup": "node cli.js setup",
-    "cli": "node cli.js"
+    "cli": "node cli.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.1.0",

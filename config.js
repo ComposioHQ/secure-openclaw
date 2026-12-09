@@ -39,7 +39,12 @@ export default {
     workspace: '~/secure-openclaw',        // Agent workspace directory
     maxTurns: 100,                // Max tool-use turns per message
     allowedTools: ['Read', 'Write', 'Edit', 'Bash', 'Glob', 'Grep'],
-    provider: 'claude',          // 'claude' or 'opencode'
+    provider: 'claude',          // 'claude', 'minimax', or 'opencode'
+    minimax: {
+      apiKey: process.env.MINIMAX_API_KEY || '',
+      region: process.env.MINIMAX_REGION || 'global_en',
+      model: process.env.MINIMAX_MODEL || 'MiniMax-M3.1-Flash'
+    },
     opencode: {
       model: 'opencode/gpt-5-nano',
       hostname: '127.0.0.1',

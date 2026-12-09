@@ -29,7 +29,8 @@ export class OpencodeProvider extends BaseProvider {
       { id: 'opencode/gpt-5-nano', label: 'GPT-5 Nano' },
       { id: 'opencode/glm-4.7-free', label: 'GLM-4.7' },
       { id: 'opencode/grok-code', label: 'Grok Code Fast' },
-      { id: 'opencode/minimax-m2.1-free', label: 'MiniMax M2.1' },
+      { id: 'opencode/minimax-m3.1-flash-free', label: 'MiniMax M3.1 Flash (Free)' },
+      { id: 'opencode/minimax-m3', label: 'MiniMax M3' },
     ];
   }
 
